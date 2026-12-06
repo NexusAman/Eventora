@@ -85,7 +85,10 @@ const AdminDashboard = () => {
         setEvents(data.events);
         setBookings(data.bookings);
       } catch (error) {
-        console.error("Error fetching admin data", error);
+        console.error(
+          "Error fetching admin data:",
+          error.response?.status ?? error.message,
+        );
       } finally {
         if (isActive) {
           setLoading(false);
@@ -422,7 +425,9 @@ const AdminDashboard = () => {
                           Date:
                         </span>
                         <span>
-                          {new Date(booking.bookedAt).toLocaleString()}
+                          {booking.createdAt
+                            ? new Date(booking.createdAt).toLocaleString()
+                            : "—"}
                         </span>
                       </p>
                       {booking.eventId && (

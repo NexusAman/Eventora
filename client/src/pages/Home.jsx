@@ -22,7 +22,10 @@ const Home = () => {
       );
       setEvents(data);
     } catch (error) {
-      console.error("Error fetching events:", error);
+      console.error(
+        "Error fetching events:",
+        error.response?.status ?? error.message,
+      );
     } finally {
       setLoading(false);
     }

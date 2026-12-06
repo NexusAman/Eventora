@@ -25,7 +25,10 @@ const UserDashboard = () => {
 
         setBookings(data.bookings);
       } catch (error) {
-        console.error("Error fetching bookings", error);
+        console.error(
+          "Error fetching bookings:",
+          error.response?.status ?? error.message,
+        );
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -155,7 +158,9 @@ const UserDashboard = () => {
                       </p>
                       <p>
                         <strong className="text-gray-700">Requested:</strong>{" "}
-                        {new Date(booking.bookedAt).toLocaleDateString()}
+                        {booking.createdAt
+                          ? new Date(booking.createdAt).toLocaleDateString()
+                          : "—"}
                       </p>
                     </div>
                   </>

@@ -27,7 +27,8 @@ const EventDetail = () => {
         const { data } = await api.get(`/events/${id}`);
         setEvent(data);
       } catch (err) {
-        setError("Failed to load event details.", err);
+        console.error("Failed to load event details:", err.message);
+        setError("Failed to load event details.");
       } finally {
         setLoading(false);
       }

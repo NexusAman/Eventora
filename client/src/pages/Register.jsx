@@ -28,7 +28,9 @@ const Register = () => {
         navigate("/dashboard");
       }
     } catch (err) {
-      setError(err);
+      const errorMessage =
+        typeof err === "string" ? err : err?.error || err?.message;
+      setError(errorMessage || "Request failed. Please try again.");
     } finally {
       setLoading(false);
     }

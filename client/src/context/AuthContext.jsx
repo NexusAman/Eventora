@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
 
       return data;
     } catch (error) {
-      console.error("Login failed:", error);
+      console.error("Login failed with status:", error.response?.status);
 
       throw error.response?.data || error;
     }
@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
 
       return data;
     } catch (error) {
-      console.error("Registration failed:", error);
+      console.error("Registration failed with status:", error.response?.status);
       throw error.response?.data?.message || "Registration failed";
     }
   };
@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem("token", data.token);
       return data;
     } catch (error) {
-      console.error("OTP verification failed:", error);
+      console.error("OTP verification failed with status:", error.response?.status);
       throw error.response?.data || error;
     }
   };
