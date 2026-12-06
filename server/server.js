@@ -36,6 +36,28 @@ app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/bookings", bookingRoutes);
 
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  const errorStatus = error.statusCode ?? error.status;
+  const status =
+    Number.isInteger(errorStatus) && errorStatus >= 400 && errorStatus < 600
+      ? errorStatus
+      : 500;
+  console.error("Unhandled request error:", {
+    method: req.method,
+    path: req.path,
+    status,
+    name: error.name,
+  });
+
+  res.status(status).json({
+    message: status >= 500 ? "Internal server error" : "Invalid request",
+  });
+});
+
 connectDB();
 
 const PORT = process.env.PORT || 5000;

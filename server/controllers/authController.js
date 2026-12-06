@@ -6,7 +6,6 @@ import { sendOtpEmail } from "../utils/email.js";
 
 // REGISTER USER
 export const registerUser = async (req, res) => {
-  console.log(req.body);
   const { name, email, password } = req.body;
 
   try {
@@ -27,8 +26,6 @@ export const registerUser = async (req, res) => {
     });
 
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-
-    console.log(`OTP for ${email}: ${otpCode}`);
 
     await Otp.deleteMany({ email, type: "account_verification" });
 
@@ -56,16 +53,12 @@ export const loginUser = async (req, res) => {
 
   try {
     const user = await User.findOne({ email });
-    console.log("Email received:", email);
-    console.log("User found:", user);
 
     if (!user) {
       return res.status(400).json({ error: "Invalid credentials" });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
-    console.log("Password match:", isMatch);
-
     if (!isMatch) {
       return res.status(400).json({ error: "Invalid credentials" });
     }
@@ -74,8 +67,6 @@ export const loginUser = async (req, res) => {
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
       await Otp.deleteMany({ email, type: "account_verification" });
-
-      console.log(`OTP for ${email}: ${otpCode}`);
 
       await Otp.create({
         email,
